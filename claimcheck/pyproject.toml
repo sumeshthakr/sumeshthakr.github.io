@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "claimcheck"
+version = "0.1.0"
+description = "Checks the claims in a README against the code in the repo"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Sumesh Thakur", email = "sumeshthkr@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph>=1.3,<2",
+  "langchain>=1.0,<2",
+  "langchain-mcp-adapters>=0.3,<0.4",
+  "mcp>=1.30,<2",
+]
+
+[project.optional-dependencies]
+openai = ["langchain-openai>=1.8"]
+anthropic = ["langchain-anthropic>=1.9"]
+dev = ["pytest>=9", "pytest-asyncio>=1.5"]
+
+[project.scripts]
+claimcheck = "claimcheck.cli:main"
+claimcheck-server = "claimcheck.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claimcheck"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

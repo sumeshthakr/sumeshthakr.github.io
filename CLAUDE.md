@@ -1,6 +1,8 @@
 # CLAUDE.md
 
-Portfolio site for Sumesh Thakur, an AI developer in Toronto. Static files on GitHub Pages. No build step, packages or tests.
+Portfolio site for Sumesh Thakur, an AI developer in Toronto. Static files on GitHub Pages. No build step.
+
+`claimcheck/` is a separate Python project. Its tests run with `pytest` from inside that folder.
 
 Run it with `python3 -m http.server 8000`.
 
