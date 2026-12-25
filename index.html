@@ -1,499 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sumesh Thakur | Applied ML & 3D Perception Engineer</title>
-    <meta name="description" content="Applied ML engineer bridging research depth and production discipline. Specializing in 3D perception, point clouds, and production-ready vision systems.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Sumesh Thakur | Applied ML & 3D Perception">
-    <meta property="og:description" content="Research-backed, production-first ML engineering for perception and spatial systems.">
-    <meta property="og:url" content="https://sumeshthakr.github.io">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Exo+2:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumesh Thakur, AI developer in Toronto</title>
+<meta name="description" content="I build AI agents and the MCP servers that connect them to tools and data. Based in Toronto.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sumesh Thakur, AI developer in Toronto">
+<meta property="og:description" content="I build AI agents and the MCP servers that connect them to tools and data.">
+<meta property="og:url" content="https://sumeshthakr.github.io/">
+<meta property="og:image" content="https://sumeshthakr.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a5dcf6">
+<link rel="icon" href="assets/pin.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-    <!-- Starfield Background Canvas -->
-    <canvas id="starfield" aria-hidden="true"></canvas>
+<a class="skip" href="#projects">Skip the map</a>
+<header class="bar">
+  <a class="bar-name" href="#top">Sumesh Thakur</a>
+  <nav aria-label="Main">
+    <a href="#toronto">Map</a>
+    <a href="#projects">Projects</a>
+    <a href="#tools">Tools</a>
+    <a href="#papers">Papers</a>
+    <a class="bar-cv" href="assets/Sumesh_Thakur_CV.pdf">Resume</a>
+  </nav>
+</header>
 
-    <!-- Galaxy Navigation -->
-    <nav class="galaxy-nav" role="navigation" aria-label="Main navigation">
-        <div class="nav-constellation">
-            <a href="#hero" class="nav-cluster active" data-cluster="Command" aria-label="Go to hero">
-                <span class="cluster-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                    </svg>
-                </span>
-                <span class="cluster-label">Command</span>
-            </a>
-            <a href="#projects" class="nav-cluster" data-cluster="Projects" aria-label="Go to projects">
-                <span class="cluster-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
-                    </svg>
-                </span>
-                <span class="cluster-label">Projects</span>
-            </a>
-            <a href="#systems" class="nav-cluster" data-cluster="Systems" aria-label="Go to deployed systems">
-                <span class="cluster-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18l6.9 3.45L12 11.09 5.1 7.63 12 4.18zM4 8.82l7 3.5v7.36l-7-3.5V8.82zm9 10.86v-7.36l7-3.5v7.36l-7 3.5z"/>
-                    </svg>
-                </span>
-                <span class="cluster-label">Systems</span>
-            </a>
-            <a href="#research" class="nav-cluster" data-cluster="Research" aria-label="Go to research">
-                <span class="cluster-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
-                    </svg>
-                </span>
-                <span class="cluster-label">Research</span>
-            </a>
-            <a href="#lab" class="nav-cluster" data-cluster="Lab" aria-label="Go to interactive lab">
-                <span class="cluster-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
-                    </svg>
-                </span>
-                <span class="cluster-label">Lab</span>
-            </a>
-            <a href="#contact" class="nav-cluster" data-cluster="Comms" aria-label="Go to contact">
-                <span class="cluster-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                    </svg>
-                </span>
-                <span class="cluster-label">Comms</span>
-            </a>
-        </div>
+<main>
+<div class="journey" id="top">
+  <div class="stage"><canvas id="map" role="img" aria-label="A map of Canada that moves to Toronto, Halifax, Vancouver and Winnipeg as you scroll"></canvas></div>
 
-        <!-- Audio Toggle -->
-        <button class="audio-toggle" id="audioToggle" aria-label="Toggle audio" aria-pressed="false">
-            <svg class="audio-icon audio-on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-            </svg>
-            <svg class="audio-icon audio-off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: none;">
-                <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-            </svg>
-        </button>
-    </nav>
-
-    <!-- Cluster Transition Indicator -->
-    <div class="cluster-transition" aria-hidden="true">
-        <span class="transition-from">COMMAND CLUSTER</span>
-        <span class="transition-arrow">→</span>
-        <span class="transition-to">SYSTEMS CLUSTER</span>
+  <section class="hero" data-stop="canada">
+    <div class="hero-text">
+      <h1>Sumesh Thakur</h1>
+      <p class="lead">I build AI agents, and the MCP servers that connect them to tools and data.</p>
+      <p class="hero-note">I live in Toronto. Before that it was <a href="#halifax">Halifax</a>, <a href="#vancouver">Vancouver</a> and <a href="#winnipeg">Winnipeg</a>. Scroll to visit each one.</p>
+      <p class="hero-actions"><a class="btn" href="#projects">See my projects</a><a class="btn btn-plain" href="mailto:sumeshthkr@gmail.com">Email me</a></p>
     </div>
+  </section>
 
-    <main>
-        <!-- Hero Section: Command Center -->
-        <section id="hero" class="hero section" data-cluster="Command">
-            <div class="container">
-                <div class="hero-content">
-                    <p class="eyebrow">Applied ML Engineer | 3D Perception | Production Systems</p>
+  <section class="stop" id="toronto" data-stop="toronto">
+    <div class="hold"><article class="sign">
+      <p class="sign-tab">2026 to now</p>
+      <div class="sign-face">
+        <h2>Toronto</h2>
+        <h3>Perception Engineer, Trajekt Sports</h3>
+        <p>I train deep learning models in PyTorch and take them through to release. That covers the data, training on AWS SageMaker, tracking in MLflow and faster inference with TensorRT.</p>
+        <p>A new model has to run next to the old one, on the same data, before it replaces it.</p>
+        <p>After work I build LLM agents and MCP servers. <a href="#projects">See the projects</a></p>
+      </div>
+    </article></div>
+  </section>
 
-                    <h1 class="hero-title">
-                        <span class="title-line">Sumesh Thakur</span>
-                        <span class="title-tagline">Mission-ready ML systems, built with research depth and production discipline.</span>
-                    </h1>
+  <section class="stop" id="halifax" data-stop="halifax">
+    <div class="hold"><article class="sign">
+      <p class="sign-tab">2023 to 2026</p>
+      <div class="sign-face">
+        <h2>Halifax</h2>
+        <h3>Research and Technology Advisor, Canada Revenue Agency</h3>
+        <p>Companies claimed their AI and software work for the federal SR&amp;ED tax credit, and I reviewed it. Was it new? Could it work? Did the experiments back it up?</p>
+        <p>I also coached teams on measuring their results, and ran workshops on machine learning.</p>
+        <h3>M.Sc. Computer Science, Saint Mary’s University, 2021</h3>
+        <p>My thesis was on graph attention networks. I took first place in the Three Minute Thesis contest.</p>
+      </div>
+    </article></div>
+  </section>
 
-                    <p class="hero-description">
-                        I design and ship perception pipelines that work under real constraints—from point-cloud research to embedded deployment.
-                        Measurable outcomes, reliable systems, clear communication.
-                    </p>
+  <section class="stop" id="vancouver" data-stop="vancouver">
+    <div class="hold"><article class="sign">
+      <p class="sign-tab">2022 to 2023</p>
+      <div class="sign-face">
+        <h2>Vancouver</h2>
+        <h3>Machine Learning Developer, Falkbuilt</h3>
+        <p>Falkbuilt makes building interiors. I built a graph neural network in PyTorch for their 3D models, and a Python pipeline that loads, transforms and rebuilds the meshes with MongoDB and Trimesh.</p>
+        <p>Every experiment could be repeated: MLflow for tracking, Airflow for scheduling, Optuna for tuning.</p>
+      </div>
+    </article></div>
+  </section>
 
-                    <div class="hero-cta">
-                        <a href="#systems" class="btn btn-primary">
-                            <span>Explore Deployed Systems</span>
-                            <svg class="btn-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
-                            </svg>
-                        </a>
-                        <a href="assets/Sumesh_Thakur_CV.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
-                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
-                            </svg>
-                            <span>Full Manifest</span>
-                        </a>
-                    </div>
+  <section class="stop" id="winnipeg" data-stop="winnipeg">
+    <div class="hold"><article class="sign">
+      <p class="sign-tab">2021 to 2022</p>
+      <div class="sign-face">
+        <h2>Winnipeg</h2>
+        <h3>Perception Software Engineer, JCA Technologies</h3>
+        <p>I worked on deep learning for point clouds and camera images, used in precision farming.</p>
+        <p>I wrote sensor fusion, mapping, SLAM and visual odometry modules in C++, Python and ROS 2, and got models running on NVIDIA Jetson within tight speed and memory limits.</p>
+      </div>
+    </article></div>
+  </section>
+</div>
 
-                    <div class="hero-links">
-                        <a href="https://github.com/sumeshthakr" target="_blank" rel="noopener">GitHub</a>
-                        <span class="link-divider">|</span>
-                        <a href="https://www.linkedin.com/in/sumeshthkr/" target="_blank" rel="noopener">LinkedIn</a>
-                        <span class="link-divider">|</span>
-                        <a href="https://scholar.google.com/citations?user=i9FRNTAAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
-                        <span class="link-divider">|</span>
-                        <a href="mailto:sumeshthkr@gmail.com">Email</a>
-                    </div>
-                </div>
+<section class="band earlier" data-bg="#ffffff">
+  <h2>Before that</h2>
+  <div class="earlier-list">
+    <article>
+      <h3>Montreal, 2020</h3>
+      <p class="role">Machine Learning Research Intern, Nuance Communications</p>
+      <p>A CNN-LSTM model that watches a video and writes what is happening, for a medical assistant. It scored BLEU 0.71 and METEOR 0.47 on the TACoS dataset.</p>
+    </article>
+    <article>
+      <h3>Mumbai, 2017 to 2019</h3>
+      <p class="role">Associate Software Engineer, BarrierBreak Solutions</p>
+      <p>I led Android development of 6by6, an app that identifies Indian banknotes for blind and low-vision people. The model runs on the phone itself, and I looked after its training set of more than 100,000 images.</p>
+    </article>
+  </div>
+</section>
 
-                <!-- Holographic Stats -->
-                <div class="holo-stats">
-                    <div class="stat-holo">
-                        <span class="stat-value">5+</span>
-                        <span class="stat-label">Years in ML & CV</span>
-                    </div>
-                    <div class="stat-holo">
-                        <span class="stat-value">3</span>
-                        <span class="stat-label">Peer-Reviewed Works</span>
-                    </div>
-                    <div class="stat-holo">
-                        <span class="stat-value">3+</span>
-                        <span class="stat-label">Production Systems Shipped</span>
-                    </div>
-                    <div class="stat-holo">
-                        <span class="stat-value">2</span>
-                        <span class="stat-label">Domains: Research + Industry</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="band projects" id="projects" data-bg="#e4f5ff">
+  <h2>Projects</h2>
+  <article class="feature">
+    <div class="feature-text">
+      <h3>claimcheck</h3>
+      <p>READMEs say things like “3x faster”. This agent checks whether the code backs that up. It has to quote a real line for every yes or no, and it asks before it runs a script.</p>
+      <p>Built with LangGraph. It reads the repo through its own MCP server, which also plugs into Claude Code or Cursor. There are 14 labelled claims for scoring how well a model does.</p>
+      <p><a class="btn" href="https://github.com/sumeshthakr/claimcheck">See the code</a></p>
+    </div>
+    <svg class="line-map wide" viewBox="0 0 1000 300" role="img" aria-label="How claimcheck works, drawn as a transit map. The main line runs from README to find claims, agent, check quotes and report. A branch from the agent goes to MCP tools and then you approve. A loop from check quotes back to agent is marked one retry.">
+      <path class="l-retry" d="M742 112V66q0-26-26-26H526q-26 0-26 26v46"/>
+      <path class="l-tools" d="M500 112v72q0 36 36 36h270"/>
+      <path class="l-main" d="M60 112h880"/>
+      <g class="st"><circle cx="60" cy="112" r="13"/><circle cx="270" cy="112" r="13"/><circle cx="500" cy="112" r="19"/><circle cx="742" cy="112" r="13"/><circle cx="940" cy="112" r="13"/><circle cx="620" cy="220" r="13"/><circle cx="806" cy="220" r="13"/></g>
+      <text x="60" y="158">README</text><text x="270" y="158">Find claims</text><text x="484" y="158" class="end">Agent</text><text x="742" y="158">Check quotes</text><text x="940" y="158">Report</text>
+      <text x="620" y="266">MCP tools</text><text x="806" y="266">You approve</text><text x="621" y="26" class="small">one retry</text>
+    </svg>
+    <svg class="line-map tall" viewBox="-6 0 346 496" role="img" aria-label="How claimcheck works, drawn as a transit map. The main line runs from README to find claims, agent, check quotes and report. A branch from the agent goes to MCP tools and then you approve. A loop from check quotes back to agent is marked one retry.">
+      <path class="l-retry" d="M70 372H48q-22 0-22-22v-88q0-22 22-22h22"/>
+      <path class="l-tools" d="M70 240h200q30 0 30 30v32"/>
+      <path class="l-main" d="M70 30v436"/>
+      <g class="st"><circle cx="70" cy="30" r="12"/><circle cx="70" cy="134" r="12"/><circle cx="70" cy="240" r="17"/><circle cx="70" cy="372" r="12"/><circle cx="70" cy="466" r="12"/><circle cx="220" cy="240" r="12"/><circle cx="300" cy="302" r="12"/></g>
+      <g class="start"><text x="98" y="36">README</text><text x="98" y="140">Find claims</text><text x="96" y="222">Agent</text><text x="98" y="379">Check quotes</text><text x="98" y="473">Report</text></g>
+      <text x="222" y="218">MCP tools</text><text x="338" y="341" class="end">You approve</text><text class="small" transform="translate(12 306) rotate(-90)">one retry</text>
+    </svg>
+  </article>
+  <div class="pair">
+    <article>
+      <h3>PointCloudSampling</h3>
+      <p>A Python package for sampling points in 3D, with Poisson disk and uniform methods. Numba makes it fast.</p>
+      <p><a href="https://github.com/sumeshthakr/PointCloudSampling">See the code</a></p>
+    </article>
+    <article>
+      <h3>MiniTen</h3>
+      <p>A small deep learning library in Python and Cython. The layers, backpropagation and optimizers are short enough to read, so you can see how they work.</p>
+      <p><a href="https://github.com/sumeshthakr/MiniTen">See the code</a></p>
+    </article>
+  </div>
+  <h3 class="play-title">Try these in your browser</h3>
+  <div class="play">
+    <a href="terrain-gen.html"><img src="assets/lab/terrain.jpg" alt="Green hills around blue lakes, generated from noise" width="640" height="420" loading="lazy"><span>Terrain generator</span></a>
+    <a href="cornell-box.html"><img src="assets/lab/cornell.jpg" alt="A path-traced room with a red wall, a green wall and two boxes" width="640" height="420" loading="lazy"><span>Path tracer</span></a>
+    <a href="pointcloud.html"><img src="assets/lab/points.jpg" alt="A street scene drawn as thousands of coloured points" width="640" height="420" loading="lazy"><span>Point cloud lab</span></a>
+  </div>
+</section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="systems section" data-cluster="Projects">
-            <div class="container">
-                <div class="section-header reveal">
-                    <p class="eyebrow">Projects</p>
-                    <h2>Open source code you can read and run</h2>
-                </div>
+<section class="band tools" id="tools" data-bg="#ffdb57">
+  <h2>What I use</h2>
+  <dl class="legend">
+    <div><dt><svg viewBox="0 0 72 28" aria-hidden="true"><path d="M2 14h68" stroke="#12264a" stroke-width="16"/><path d="M2 14h68" stroke="#fff" stroke-width="10"/></svg>AI</dt><dd>LangGraph, LangSmith, MCP servers, tool calling, RAG, OpenAI API, Hugging Face, fine-tuning</dd></div>
+    <div><dt><svg viewBox="0 0 72 28" aria-hidden="true"><path d="M2 18c14-16 22 10 36-4s20-6 32-2" fill="none" stroke="#2468d6" stroke-width="9"/></svg>Languages</dt><dd>Python, TypeScript, C++, Java, Bash</dd></div>
+    <div><dt><svg viewBox="0 0 72 28" aria-hidden="true"><path d="M2 14h68" stroke="#12264a" stroke-width="9"/><path d="M8 14h60" stroke="#fff" stroke-width="5" stroke-dasharray="10 10"/></svg>Training and MLOps</dt><dd>PyTorch, TensorFlow, AWS SageMaker, S3, MLflow, Weights &amp; Biases, Airflow, TensorRT, ONNX</dd></div>
+    <div><dt><svg viewBox="0 0 72 28" aria-hidden="true"><path d="M2 14h68" stroke="#d6284b" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round"/></svg>Backend</dt><dd>FastAPI, Flask, REST APIs, WebSockets, Docker, MongoDB, GitHub Actions, PyTest</dd></div>
+    <div><dt><svg viewBox="0 0 72 28" aria-hidden="true"><rect x="2" y="3" width="68" height="22" fill="#5bb974"/></svg>Every day</dt><dd>Claude Code, Cursor, Git, Linux</dd></div>
+  </dl>
+</section>
 
-                <div class="systems-grid">
-                    <article class="system-card featured reveal">
-                        <div class="card-header">
-                            <span class="card-badge">LangGraph + MCP</span>
-                            <h3>claimcheck</h3>
-                        </div>
-                        <p class="card-description">
-                            An agent that checks the claims in a README against the code. Every yes or no has to quote a real line, and it asks before it runs anything.
-                        </p>
-                        <svg class="flow" viewBox="0 0 340 262" role="img" aria-label="Claims are extracted, then an agent looks for proof with MCP tools. You approve any script first. Quotes are checked, with one retry, before the report.">
-                            <defs>
-                                <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker>
-                            </defs>
-                            <path class="wire" d="M118 38V70"/>
-                            <path class="wire" d="M118 106V146"/>
-                            <path class="wire" d="M118 182V222"/>
-                            <path class="wire both" d="M178 88H216"/>
-                            <path class="wire dash both" d="M276 106V146"/>
-                            <path class="wire" d="M58 164H22V88H56"/>
-                            <g><rect x="58" y="2" width="120" height="36" rx="6"/><text x="118" y="25">extract claims</text></g>
-                            <g class="hot"><rect x="58" y="70" width="120" height="36" rx="6"/><text x="118" y="93">agent</text></g>
-                            <g><rect x="218" y="70" width="116" height="36" rx="6"/><text x="276" y="93">MCP tools</text></g>
-                            <g class="ask"><rect x="218" y="148" width="116" height="36" rx="6"/><text x="276" y="171">you approve</text></g>
-                            <g><rect x="58" y="146" width="120" height="36" rx="6"/><text x="118" y="169">check quotes</text></g>
-                            <g><rect x="58" y="224" width="120" height="36" rx="6"/><text x="118" y="247">report</text></g>
-                            <text class="note" x="14" y="126" transform="rotate(-90 14 126)">one retry</text>
-                        </svg>
-                        <ul class="card-features">
-                            <li>One agent per claim, running side by side</li>
-                            <li>The MCP server also works in Claude Code and Cursor</li>
-                            <li>14 labelled claims to score models on</li>
-                        </ul>
-                        <div class="card-actions">
-                            <a href="https://github.com/sumeshthakr/claimcheck" target="_blank" rel="noopener" class="btn-link">
-                                <span>View code</span>
-                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </article>
+<section class="band papers" id="papers" data-bg="#d9f2cb">
+  <h2>Papers and study</h2>
+  <ul class="paper-list">
+    <li><b>2026</b><span>LLMs for IT Professionals: Building, Fine-Tuning, and Deploying. St. Francis Xavier University. <a href="https://learner.mycreds.ca/badges/public/assertion/JDk2Uc41TTq6d9Zl17YNqw">Check the badge</a></span></li>
+    <li><b>2023</b><span>GAGAT: Global Aware Graph Attention Network for 3D Classification and Segmentation. IEEE IGARSS, first author.</span></li>
+    <li><b>2022</b><span>A Graph Attention Network for Object Detection from Raw LiDAR Data. IEEE IGARSS, first author.</span></li>
+    <li><b>2020</b><span>Dynamic Edge Weights in Graph Neural Networks for 3D Object Detection. First author. <a href="https://arxiv.org/abs/2009.08253">Read on arXiv</a></span></li>
+    <li><b>2020</b><span>Towards Video Based Collective Motion Analysis Through Shape Tracking and Matching. Electronics Letters. <a href="https://doi.org/10.1049/el.2020.1362">Read the paper</a></span></li>
+    <li><b>2018</b><span>B.Tech. Computer Science Engineering, Chandigarh Engineering College.</span></li>
+  </ul>
+</section>
 
-                    <article class="system-card reveal" data-delay="100">
-                        <div class="card-header">
-                            <span class="card-company">Python + Numba</span>
-                            <h3>PointCloudSampling</h3>
-                        </div>
-                        <p class="card-description">
-                            Poisson disk and uniform sampling for 3D point clouds, sped up with Numba. Comes with plots and a benchmark.
-                        </p>
-                        <div class="card-actions">
-                            <a href="https://github.com/sumeshthakr/PointCloudSampling" target="_blank" rel="noopener" class="btn-link">
-                                <span>View code</span>
-                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="system-card reveal" data-delay="200">
-                        <div class="card-header">
-                            <span class="card-company">Python + Cython</span>
-                            <h3>MiniTen</h3>
-                        </div>
-                        <p class="card-description">
-                            A small deep learning library with its own layers, backpropagation and optimizers, written to show how these things work inside.
-                        </p>
-                        <div class="card-actions">
-                            <a href="https://github.com/sumeshthakr/MiniTen" target="_blank" rel="noopener" class="btn-link">
-                                <span>View code</span>
-                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Systems Deployed Section -->
-        <section id="systems" class="systems section" data-cluster="Systems">
-            <div class="container">
-                <div class="section-header reveal">
-                    <p class="eyebrow">Systems Deployed</p>
-                    <h2>Production perception systems with measurable impact</h2>
-                </div>
-
-                <div class="systems-grid three">
-                    <!-- System 2 -->
-                    <article class="system-card reveal" data-delay="100">
-                        <div class="card-header">
-                            <span class="card-company">Falkbuilt</span>
-                            <h3>3D Mesh Reconstruction Pipeline</h3>
-                        </div>
-                        <p class="card-description">
-                            Built ETL and reconstruction workflows for architectural mesh assets using Python, MongoDB, and Trimesh.
-                        </p>
-                        <p class="card-impact">Production CV pipeline</p>
-                    </article>
-
-                    <!-- System 3 -->
-                    <article class="system-card reveal" data-delay="200">
-                        <div class="card-header">
-                            <span class="card-company">JCA Technologies</span>
-                            <h3>Embedded Perception Stack</h3>
-                        </div>
-                        <p class="card-description">
-                            Delivered LiDAR-camera fusion, SLAM, and visual odometry modules on NVIDIA Jetson and autonomy platforms.
-                        </p>
-                        <p class="card-impact">Real-time deployment</p>
-                    </article>
-
-                    <!-- System 4 -->
-                    <article class="system-card reveal" data-delay="300">
-                        <div class="card-header">
-                            <span class="card-company">BarrierBreak Solutions</span>
-                            <h3>6 by 6 Accessibility App</h3>
-                        </div>
-                        <p class="card-description">
-                            Led Android currency-detection deployment using TensorFlow Lite and large-scale dataset curation for robust edge inference.
-                        </p>
-                        <p class="card-impact">Assistive AI</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Research Section -->
-        <section id="research" class="research section" data-cluster="Research">
-            <div class="container">
-                <div class="section-header reveal">
-                    <p class="eyebrow">Research Depth</p>
-                    <h2>Peer-reviewed work in 3D learning and graph systems</h2>
-                </div>
-
-                <div class="research-layout">
-                    <!-- Publications -->
-                    <div class="research-main">
-                        <div class="pub-list">
-                            <article class="pub-card reveal">
-                                <div class="pub-header">
-                                    <span class="pub-venue">IEEE IGARSS 2023</span>
-                                </div>
-                                <h3>GAGAT: Global-Aware Graph Attention for 3D Classification and Segmentation</h3>
-                                <a href="https://scholar.google.com/citations?user=i9FRNTAAAAAJ&hl=en" target="_blank" rel="noopener" class="pub-link">
-                                    <span>View Paper</span>
-                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                        <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
-                                    </svg>
-                                </a>
-                            </article>
-
-                            <article class="pub-card reveal" data-delay="100">
-                                <div class="pub-header">
-                                    <span class="pub-venue">IEEE IGARSS 2022</span>
-                                </div>
-                                <h3>Graph Attention Network for Object Detection from Raw LiDAR Data</h3>
-                                <a href="https://scholar.google.com/citations?user=i9FRNTAAAAAJ&hl=en" target="_blank" rel="noopener" class="pub-link">
-                                    <span>View Paper</span>
-                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                        <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
-                                    </svg>
-                                </a>
-                            </article>
-
-                            <article class="pub-card reveal" data-delay="200">
-                                <div class="pub-header">
-                                    <span class="pub-venue">arXiv 2020</span>
-                                </div>
-                                <h3>Dynamic Edge Weights in GNNs for 3D Object Detection</h3>
-                                <a href="https://scholar.google.com/citations?user=i9FRNTAAAAAJ&hl=en" target="_blank" rel="noopener" class="pub-link">
-                                    <span>View Preprint</span>
-                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                        <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
-                                    </svg>
-                                </a>
-                            </article>
-                        </div>
-
-                        <a href="https://scholar.google.com/citations?user=i9FRNTAAAAAJ&hl=en" target="_blank" rel="noopener" class="btn-link secondary-link">
-                            <span>View Full Scholar Profile</span>
-                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
-                            </svg>
-                        </a>
-                    </div>
-
-                    <!-- Tech Stack -->
-                    <aside class="tech-stack reveal" data-delay="150">
-                        <h3>Core Capabilities</h3>
-                        <ul class="tech-list">
-                            <li>Python, C++, CUDA</li>
-                            <li>PyTorch, TensorFlow, OpenCV</li>
-                            <li>ROS2, Docker, MLflow, Airflow</li>
-                            <li>Point Clouds, LiDAR Fusion, Graph Models</li>
-                        </ul>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
-        <!-- Interactive Lab Section -->
-        <section id="lab" class="lab section" data-cluster="Lab">
-            <div class="container">
-                <div class="section-header reveal">
-                    <p class="eyebrow">Interactive Lab</p>
-                    <h2>Hands-on implementations demonstrating technical depth</h2>
-                </div>
-
-                <div class="lab-grid">
-                    <article class="lab-card reveal">
-                        <div class="lab-preview">
-                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5zM3 21.5h8v-8H3v8zm2-6h4v4H5v-4z"/>
-                            </svg>
-                        </div>
-                        <div class="lab-content">
-                            <h3>Cornell Box Path Tracer</h3>
-                            <p>Interactive Monte Carlo rendering demo with controllable sampling, depth, lighting, and camera parameters.</p>
-                            <a href="cornell-box.html" class="btn-link">
-                                <span>Launch Demo</span>
-                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="lab-card reveal" data-delay="100">
-                        <div class="lab-preview">
-                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M4 4h16v16H4V4zm2 2v12h12V6H6zm2 2h8v2H8V8zm0 4h5v2H8v-2z"/>
-                            </svg>
-                        </div>
-                        <div class="lab-content">
-                            <h3>Point Cloud Processing</h3>
-                            <p>Browser-based downsampling, segmentation, and clustering workflow with performance instrumentation.</p>
-                            <a href="pointcloud.html" class="btn-link">
-                                <span>Launch Demo</span>
-                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="lab-card reveal" data-delay="200">
-                        <div class="lab-preview">
-                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"/>
-                            </svg>
-                        </div>
-                        <div class="lab-content">
-                            <h3>Procedural Terrain Generator</h3>
-                            <p>Realtime procedural 3D terrain synthesis with adjustable noise and camera controls.</p>
-                            <a href="terrain-gen.html" class="btn-link">
-                                <span>Launch Demo</span>
-                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section: Comms Link -->
-        <section id="contact" class="contact section" data-cluster="Comms">
-            <div class="container">
-                <div class="contact-wrapper reveal">
-                    <div class="contact-connection">
-                        <div class="connection-status">
-                            <span class="status-indicator"></span>
-                            <span class="status-text">ESTABLISHING CONNECTION...</span>
-                        </div>
-                    </div>
-
-                    <div class="contact-card">
-                        <div class="contact-content">
-                            <p class="eyebrow">Open to New Missions</p>
-                            <h2>Available for ML engineer and perception roles</h2>
-                            <p>
-                                If your team needs someone who bridges rigorous research and production reliability,
-                                I'm available for conversation. Let's discuss how I can contribute to your mission.
-                            </p>
-                        </div>
-
-                        <div class="contact-actions">
-                            <a href="assets/Sumesh_Thakur_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary">
-                                <span>View Resume</span>
-                            </a>
-                            <a href="assets/Sumesh_Thakur_CV.pdf" download class="btn btn-secondary">
-                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
-                                </svg>
-                                <span>Download</span>
-                            </a>
-                            <a href="mailto:sumeshthkr@gmail.com" class="btn btn-secondary">
-                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                                </svg>
-                                <span>Email</span>
-                            </a>
-                        </div>
-
-                        <div class="contact-links">
-                            <a href="https://github.com/sumeshthakr" target="_blank" rel="noopener">GitHub</a>
-                            <a href="https://www.linkedin.com/in/sumeshthkr/" target="_blank" rel="noopener">LinkedIn</a>
-                            <a href="https://scholar.google.com/citations?user=i9FRNTAAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
-                            <a href="assets/Sumesh_Thakur_CV.pdf" target="_blank" rel="noopener">Resume</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p class="footer-copyright">&copy; <span id="year">2026</span> Sumesh Thakur</p>
-                <p class="footer-status">All systems nominal</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="particle-system.js"></script>
-    <script src="script.js"></script>
+<section class="band contact" id="contact" data-bg="#2468d6" data-ink="light">
+  <h2>Say hello</h2>
+  <p class="lead">If you’re building something with agents, I’d like to hear about it.</p>
+  <p class="contact-mail"><a href="mailto:sumeshthkr@gmail.com">sumeshthkr@gmail.com</a></p>
+  <p class="contact-links"><a href="assets/Sumesh_Thakur_CV.pdf">Resume</a><a href="https://www.linkedin.com/in/sumeshthkr/">LinkedIn</a><a href="https://github.com/sumeshthakr">GitHub</a><a href="https://scholar.google.com/citations?user=i9FRNTAAAAAJ&amp;hl=en">Google Scholar</a></p>
+  <footer>Maps drawn from data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and Natural Earth.</footer>
+</section>
+</main>
+<script src="map-data.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

@@ -111,15 +111,15 @@ class TerrainRenderer {
         const cosX = Math.cos(camera.pitch);
         const sinX = Math.sin(camera.pitch);
 
-        let x = point.x * cosY - point.z * sinY;
-        let z = point.x * sinY + point.z * cosY;
-        let y = point.y * cosX - z * sinX;
-        z = point.y * sinX + z * cosX;
+        const x = point.x * cosY - point.z * sinY;
+        const depth = point.x * sinY + point.z * cosY;
+        const y = point.y * cosX + depth * sinX;
+        const z = depth * cosX - point.y * sinX;
 
-        const scale = camera.zoom / (camera.zoom + z);
+        const scale = Math.min(this.width, this.height * 1.5) * 1.18 / (camera.distance + z);
         return {
             x: x * scale + this.width / 2,
-            y: y * scale + this.height / 2,
+            y: this.height * 0.54 - y * scale,
             z
         };
     }
@@ -137,7 +137,7 @@ class TerrainRenderer {
         const baseG = 120 + grass * 80 + rock * 40 + snow * 120;
         const baseB = 70 + grass * 30 + rock * 40 + snow * 160;
 
-        const shade = 0.75 + 0.25 * (1 - slope);
+        const shade = 0.55 + 0.5 * slope;
         const r = Math.min(255, baseR * shade);
         const g = Math.min(255, baseG * shade);
         const b = Math.min(255, baseB * shade);
@@ -148,7 +148,7 @@ class TerrainRenderer {
     drawMesh(mesh, camera, waterLevel) {
         const ctx = this.ctx;
         ctx.clearRect(0, 0, this.width, this.height);
-        ctx.fillStyle = '#f8fafc';
+        ctx.fillStyle = '#cdeafb';
         ctx.fillRect(0, 0, this.width, this.height);
 
         const triangles = mesh.triangles.map(triangle => {
@@ -193,7 +193,7 @@ class TerrainApp {
         this.camera = {
             yaw: 35 * Math.PI / 180,
             pitch: 35 * Math.PI / 180,
-            zoom: 6
+            distance: 150
         };
         this.dragState = {
             active: false,
@@ -400,7 +400,7 @@ class TerrainApp {
     createPoint(x, z, height, scale, heightScale, size) {
         return {
             x: (x - size / 2) * scale,
-            y: (height - HEIGHT_BASE_OFFSET) * heightScale,
+            y: (Math.max(height, this.settings.waterLevel) - HEIGHT_BASE_OFFSET) * heightScale * 6,
             z: (z - size / 2) * scale,
             height
         };
