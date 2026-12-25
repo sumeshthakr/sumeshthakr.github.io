@@ -374,6 +374,12 @@ p {
     box-shadow: 0 6px 28px rgba(0, 212, 255, 0.35);
 }
 
+.btn svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
 .btn-secondary {
     background: rgba(22, 32, 46, 0.9);
     color: var(--text-white);
@@ -573,6 +579,10 @@ p {
     gap: var(--space-lg);
 }
 
+.systems-grid.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
 .system-card {
     background: var(--card-gradient);
     border: 1px solid var(--border-dim);
@@ -689,6 +699,59 @@ p {
 .card-actions {
     display: flex;
     gap: var(--space-md);
+}
+
+.flow {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto var(--space-lg);
+}
+
+.flow rect {
+    fill: rgba(0, 212, 255, 0.06);
+    stroke: var(--border-glow);
+}
+
+.flow .hot rect {
+    fill: rgba(0, 212, 255, 0.18);
+    stroke: var(--hologram-cyan);
+}
+
+.flow .ask rect {
+    fill: rgba(255, 149, 0, 0.12);
+    stroke: var(--signal-amber);
+}
+
+.flow text {
+    fill: var(--text-white);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-anchor: middle;
+}
+
+.flow .note {
+    fill: var(--text-dim);
+    font-size: 11px;
+}
+
+.flow .wire {
+    fill: none;
+    stroke: var(--hologram-cyan);
+    stroke-opacity: 0.7;
+    marker-end: url(#tip);
+}
+
+.flow .both {
+    marker-start: url(#tip);
+}
+
+.flow .dash {
+    stroke-dasharray: 4 4;
+}
+
+.flow marker path {
+    fill: var(--hologram-cyan);
 }
 
 /* ============================================
@@ -1064,7 +1127,8 @@ p {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .systems-grid {
+    .systems-grid,
+    .systems-grid.three {
         grid-template-columns: 1fr;
     }
 

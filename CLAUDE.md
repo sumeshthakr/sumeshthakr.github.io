@@ -24,7 +24,7 @@ No build, lint, or test commands—this is a static site with direct file editin
 ## Architecture & Structure
 
 ### Core Files
-- `index.html` - Main portfolio page with sections: Hero, Systems, Research, Lab, Contact
+- `index.html` - Main portfolio page with sections: Hero, Projects, Systems, Research, Lab, Contact
 - `styles.css` - Main stylesheet with CSS custom properties design system
 - `script.js` - Starfield animation, navigation, reveal animations, audio toggle
 
@@ -89,7 +89,7 @@ Each demo follows a consistent pattern:
 ## Theme: Mass Effect-Inspired Design
 
 The site uses "galaxy cluster" navigation terminology with live particle backgrounds:
-- Sections = "Clusters" (Command, Systems, Research, Lab, Comms)
+- Sections = "Clusters" (Command, Projects, Systems, Research, Lab, Comms)
 - Navigation uses sci-fi audio/visual cues (warp speed transitions)
 - Holographic UI elements (cyan/blue glow effects)
 - **NEW:** Background particles morph through 8 celestial/sci-fi formations

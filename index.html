@@ -29,6 +29,14 @@
                 </span>
                 <span class="cluster-label">Command</span>
             </a>
+            <a href="#projects" class="nav-cluster" data-cluster="Projects" aria-label="Go to projects">
+                <span class="cluster-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+                    </svg>
+                </span>
+                <span class="cluster-label">Projects</span>
+            </a>
             <a href="#systems" class="nav-cluster" data-cluster="Systems" aria-label="Go to deployed systems">
                 <span class="cluster-icon">
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -146,6 +154,95 @@
             </div>
         </section>
 
+        <!-- Projects Section -->
+        <section id="projects" class="systems section" data-cluster="Projects">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="eyebrow">Projects</p>
+                    <h2>Open source code you can read and run</h2>
+                </div>
+
+                <div class="systems-grid">
+                    <article class="system-card featured reveal">
+                        <div class="card-header">
+                            <span class="card-badge">LangGraph + MCP</span>
+                            <h3>claimcheck</h3>
+                        </div>
+                        <p class="card-description">
+                            An agent that checks the claims in a README against the code. Every yes or no has to quote a real line, and it asks before it runs anything.
+                        </p>
+                        <svg class="flow" viewBox="0 0 340 262" role="img" aria-label="Claims are extracted, then an agent looks for proof with MCP tools. You approve any script first. Quotes are checked, with one retry, before the report.">
+                            <defs>
+                                <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker>
+                            </defs>
+                            <path class="wire" d="M118 38V70"/>
+                            <path class="wire" d="M118 106V146"/>
+                            <path class="wire" d="M118 182V222"/>
+                            <path class="wire both" d="M178 88H216"/>
+                            <path class="wire dash both" d="M276 106V146"/>
+                            <path class="wire" d="M58 164H22V88H56"/>
+                            <g><rect x="58" y="2" width="120" height="36" rx="6"/><text x="118" y="25">extract claims</text></g>
+                            <g class="hot"><rect x="58" y="70" width="120" height="36" rx="6"/><text x="118" y="93">agent</text></g>
+                            <g><rect x="218" y="70" width="116" height="36" rx="6"/><text x="276" y="93">MCP tools</text></g>
+                            <g class="ask"><rect x="218" y="148" width="116" height="36" rx="6"/><text x="276" y="171">you approve</text></g>
+                            <g><rect x="58" y="146" width="120" height="36" rx="6"/><text x="118" y="169">check quotes</text></g>
+                            <g><rect x="58" y="224" width="120" height="36" rx="6"/><text x="118" y="247">report</text></g>
+                            <text class="note" x="14" y="126" transform="rotate(-90 14 126)">one retry</text>
+                        </svg>
+                        <ul class="card-features">
+                            <li>One agent per claim, running side by side</li>
+                            <li>The MCP server also works in Claude Code and Cursor</li>
+                            <li>14 labelled claims to score models on</li>
+                        </ul>
+                        <div class="card-actions">
+                            <a href="https://github.com/sumeshthakr/claimcheck" target="_blank" rel="noopener" class="btn-link">
+                                <span>View code</span>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="system-card reveal" data-delay="100">
+                        <div class="card-header">
+                            <span class="card-company">Python + Numba</span>
+                            <h3>PointCloudSampling</h3>
+                        </div>
+                        <p class="card-description">
+                            Poisson disk and uniform sampling for 3D point clouds, sped up with Numba. Comes with plots and a benchmark.
+                        </p>
+                        <div class="card-actions">
+                            <a href="https://github.com/sumeshthakr/PointCloudSampling" target="_blank" rel="noopener" class="btn-link">
+                                <span>View code</span>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="system-card reveal" data-delay="200">
+                        <div class="card-header">
+                            <span class="card-company">Python + Cython</span>
+                            <h3>MiniTen</h3>
+                        </div>
+                        <p class="card-description">
+                            A small deep learning library with its own layers, backpropagation and optimizers, written to show how these things work inside.
+                        </p>
+                        <div class="card-actions">
+                            <a href="https://github.com/sumeshthakr/MiniTen" target="_blank" rel="noopener" class="btn-link">
+                                <span>View code</span>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <!-- Systems Deployed Section -->
         <section id="systems" class="systems section" data-cluster="Systems">
             <div class="container">
@@ -154,31 +251,7 @@
                     <h2>Production perception systems with measurable impact</h2>
                 </div>
 
-                <div class="systems-grid">
-                    <!-- Featured System -->
-                    <article class="system-card featured reveal">
-                        <div class="card-header">
-                            <span class="card-badge">Featured Repository</span>
-                            <h3>PointCloudSampling</h3>
-                        </div>
-                        <p class="card-description">
-                            Utility library for uniform and Poisson-based downsampling, built for practical 3D preprocessing and rapid experimentation.
-                        </p>
-                        <ul class="card-features">
-                            <li>Faster iteration for perception data pipelines</li>
-                            <li>Clear baseline comparisons for sampling quality</li>
-                            <li>Reusable foundation for research and demo workflows</li>
-                        </ul>
-                        <div class="card-actions">
-                            <a href="https://github.com/sumeshthakr/PointCloudSampling" target="_blank" rel="noopener" class="btn-link">
-                                <span>Open Repository</span>
-                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </article>
-
+                <div class="systems-grid three">
                     <!-- System 2 -->
                     <article class="system-card reveal" data-delay="100">
                         <div class="card-header">
